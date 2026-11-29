@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter8/firebase_options.dart';
 import 'package:flutter8/notification_detail-screen.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
@@ -146,9 +147,7 @@ class NotificationService {
   static void _openDetail(Map<String, dynamic> data) {
     void push() {
       navigatorKey.currentState?.push(
-        MaterialPageRoute(
-          builder: (_) => NotificationDetailScreen(data: data),
-        ),
+        MaterialPageRoute(builder: (_) => NotificationDetailScreen(data: data)),
       );
     }
 
