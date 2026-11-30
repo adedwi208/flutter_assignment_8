@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter8/fcm_token_card.dart';
 import 'package:flutter8/notification_service.dart';
+import 'package:flutter8/topic_subscribe_cart.dart';
 
 import 'firebase_options.dart';
 
@@ -205,6 +206,7 @@ class UserInfoScreen extends StatelessWidget {
               const Icon(Icons.account_circle, size: 100, color: Colors.blue),
               const SizedBox(height: 16),
               const FcmTokenCard(),
+              const TopicSubscribeCard(),
               const Text(
                 'Login Berhasil!',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
