@@ -13,4 +13,4 @@
 
 | Dashboard Aplikasi | Notifikasi Subscribe dan Unsubscribe | Icons Keranjang | Notifikasi dengan Gambar |
 |:---:|:---:|:---:|:---:|
-| <img src="screenshots/dashboard.jpg" width="200" alt="Dashboard Aplikasi"> | <img src="screenshots/web-subscribe.jpg" width="200" alt="Kirim pesan saat subscribe"><br><br><img src="screenshots/web-unsubscribe.jpg" width="200" alt="Kirim pesan setelah unsubscribe"> | <img src="screenshots/detail-notifikasi.jpg" width="200" alt="Detail notifikasi dengan icon keranjang"> | <img src="screenshots/notifikasi-gambar.jpg" width="200" alt="Notifikasi dengan gambar"> |
+| <img src="https://github.com/user-attachments/assets/d1b2638b-627e-429c-947e-e1d02316237e" width="200" alt="Dashboard Aplikasi"> | <img src="https://github.com/user-attachments/assets/2d07ea06-a14b-46b5-8b7d-1435b5b5d0ff" width="200" alt="Log Subscribe dan Unsubscribe"> | <img src="https://github.com/user-attachments/assets/ddc29e11-213d-4c15-86e9-8fc0fc743dc4" width="200" alt="Detail Notifikasi"> | <img src="https://github.com/user-attachments/assets/0e70203b-b483-4fca-8132-95b1f1345866" width="200" alt="Notifikasi dengan Gambar"> |
