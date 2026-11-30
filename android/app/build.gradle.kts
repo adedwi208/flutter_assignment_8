@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.contoh"
+    namespace = "com.example.flutter8"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
