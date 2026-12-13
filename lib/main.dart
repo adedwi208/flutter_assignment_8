@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter8/firebase_options.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter8/fcm_token_card.dart';
 import 'package:flutter8/notification_service.dart';
-import 'package:flutter8/topic_subscribe_cart.dart';
+import 'package:flutter8/screens/dashboard_screen.dart';
 
 import 'firebase_options.dart';
 
@@ -53,7 +53,11 @@ class AuthWrapper extends StatelessWidget {
         }
         // Jika terdapat data user (sudah login), tampilkan halaman info
         if (snapshot.hasData) {
-          return UserInfoScreen(user: snapshot.data!);
+          // [Materi 9] Dashboard baru yang terhubung ke backend API
+          return DashboardScreen(
+            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
+            user: snapshot.data!,
+          );
         }
         // Jika tidak ada data user, tampilkan halaman login
         return const LoginScreen();
@@ -165,104 +169,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       )
                     : const Text('Login', style: TextStyle(fontSize: 16)),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class UserInfoScreen extends StatelessWidget {
-  final User user;
-
-  const UserInfoScreen({Key? key, required this.user}) : super(key: key);
-
-  Future<void> _logout() async {
-    await FirebaseAuth.instance.signOut();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dashboard User'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: _logout,
-            tooltip: 'Logout',
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const Icon(Icons.account_circle, size: 100, color: Colors.blue),
-              const SizedBox(height: 16),
-              const FcmTokenCard(),
-              const TopicSubscribeCard(),
-              const Text(
-                'Login Berhasil!',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              Card(
-                elevation: 4,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Nama: Ade Dwi Herdiansyah',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'NIM: 1124160201',
-                        style: TextStyle(fontSize: 15),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Kelas: TI SE-3',
-                        style: TextStyle(fontSize: 15),
-                      ),
-                      const Divider(height: 24),
-                      Text(
-                        'UID: ${user.uid}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Colors.black54,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        'Email: ${user.email ?? "Tidak ada email"}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Colors.black54,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        'Terakhir Login: ${user.metadata.lastSignInTime.toString()}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Colors.black54,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ),
             ],
           ),
