@@ -185,15 +185,16 @@ class ApiService {
   static Future<void> markAllAsRead() async {
     await _send('PATCH', '/me/notifications/read-all');
   }
-}
 
- // ================================================================
+  // ================================================================
   //  BAGIAN 3 — [Materi 10] Chat
   // ================================================================
 
   /// GET /api/me/contacts?search= — user yang bisa diajak chat.
   static Future<List<ChatUser>> getContacts({String search = ''}) async {
-    final query = search.isEmpty ? '' : '?search=${Uri.encodeQueryComponent(search)}';
+    final query = search.isEmpty
+        ? ''
+        : '?search=${Uri.encodeQueryComponent(search)}';
     final json = await _send('GET', '/me/contacts$query');
     return (json['data'] as List)
         .map((item) => ChatUser.fromJson(item as Map<String, dynamic>))
@@ -206,7 +207,10 @@ class ApiService {
     final items = (json['data'] as List)
         .map((item) => Conversation.fromJson(item as Map<String, dynamic>))
         .toList();
-    return ChatList(items: items, totalUnread: json['total_unread'] as int? ?? 0);
+    return ChatList(
+      items: items,
+      totalUnread: json['total_unread'] as int? ?? 0,
+    );
   }
 
   /// POST /api/me/chats — buka chat dengan user lain (dibuat jika belum ada).
@@ -218,7 +222,11 @@ class ApiService {
   /// GET /api/me/chats/{id}/messages
   ///   afterId  → hanya pesan BARU setelah id ini (polling)
   ///   beforeId → pesan LAMA sebelum id ini (scroll ke atas)
-  static Future<MessagePage> getMessages(int chatId, {int? afterId, int? beforeId}) async {
+  static Future<MessagePage> getMessages(
+    int chatId, {
+    int? afterId,
+    int? beforeId,
+  }) async {
     final params = <String>[
       if (afterId != null) 'after_id=$afterId',
       if (beforeId != null) 'before_id=$beforeId',
@@ -237,9 +245,16 @@ class ApiService {
 
   /// POST /api/me/chats/{id}/messages — kirim pesan.
   /// clientId yang sama boleh dikirim ulang: server tidak akan membuat pesan dobel.
-  static Future<ChatMessage> sendMessage(int chatId, String body, String clientId) async {
-    final json = await _send('POST', '/me/chats/$chatId/messages',
-        body: {'body': body, 'client_id': clientId});
+  static Future<ChatMessage> sendMessage(
+    int chatId,
+    String body,
+    String clientId,
+  ) async {
+    final json = await _send(
+      'POST',
+      '/me/chats/$chatId/messages',
+      body: {'body': body, 'client_id': clientId},
+    );
     return ChatMessage.fromJson(json['data'] as Map<String, dynamic>);
   }
 
@@ -247,5 +262,4 @@ class ApiService {
   static Future<void> markChatRead(int chatId) async {
     await _send('PATCH', '/me/chats/$chatId/read');
   }
-
-
+}
