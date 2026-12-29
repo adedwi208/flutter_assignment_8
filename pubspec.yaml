@@ -38,6 +38,7 @@ dependencies:
   firebase_auth: ^7.1.0
   firebase_messaging: ^17.1.0
   flutter_local_notifications: ^23.0.4
+  url_launcher: ^6.3.3
   http: ^1.7.0
   geolocator: ^14.0.1   # [Materi 12] posisi GPS + izin lokasi
   flutter_map: ^8.4.0   # [Materi 12] peta OpenStreetMap (tanpa API key)
